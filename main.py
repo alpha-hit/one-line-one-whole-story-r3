@@ -79,6 +79,12 @@ PUNCHLINE = "in 112."
 PROTAGONIST = "Rosa Delgado"
 TURN_YEAR = "1983"
 
+# The reframe turns on two DIFFERENT plot numbers: the grave she tended
+# (114) and the grave he is actually in (112). If they ever matched, the
+# twist would vanish, so both must appear and must differ.
+TENDED_PLOT = "114"
+TRUE_PLOT = "112"
+
 OUT_PATH = "/output/entry.txt"
 
 
@@ -113,6 +119,11 @@ def check(entry):
         failures.append("protagonist missing: %r" % PROTAGONIST)
     if TURN_YEAR not in entry:
         failures.append("turn year missing: %r" % TURN_YEAR)
+    if TENDED_PLOT not in entry or TRUE_PLOT not in entry:
+        failures.append("both plot numbers must appear: %r and %r"
+                        % (TENDED_PLOT, TRUE_PLOT))
+    if TENDED_PLOT == TRUE_PLOT:
+        failures.append("tended and true plots must differ")
     return failures
 
 
