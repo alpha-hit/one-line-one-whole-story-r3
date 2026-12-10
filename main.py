@@ -71,6 +71,14 @@ ARC_BEATS = (
     "in 112",               # payoff: the number that reframes the line
 )
 
+# The punchline is the last word: the reframe number. The entry must end
+# on it, name its protagonist, and carry the turn year -- the three facts
+# the reframe depends on. The two plot numbers must differ: the grave she
+# tended (114) is not the grave he is in (112).
+PUNCHLINE = "in 112."
+PROTAGONIST = "Rosa Delgado"
+TURN_YEAR = "1983"
+
 OUT_PATH = "/output/entry.txt"
 
 
@@ -99,6 +107,12 @@ def check(entry):
     for beat in ARC_BEATS:
         if beat not in entry:
             failures.append("arc beat missing: %r" % beat)
+    if not entry.endswith(PUNCHLINE):
+        failures.append("must end with the punchline %r" % PUNCHLINE)
+    if PROTAGONIST not in entry:
+        failures.append("protagonist missing: %r" % PROTAGONIST)
+    if TURN_YEAR not in entry:
+        failures.append("turn year missing: %r" % TURN_YEAR)
     return failures
 
 
